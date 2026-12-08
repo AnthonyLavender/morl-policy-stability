@@ -1,0 +1,15 @@
+modelLabel,modelName,modelType,scenarioGroup,pairedEmpiricalNonDominatedShare_mean,pairedEmpiricalNonDominatedShare_std,n_runs,pairedEmpiricalNonDominatedShare_meanStd
+Fixed (Balanced),fixed_balanced,fixed_weight,fixed,0.8266666666666665,0.12406566910081573,5,0.827 +/- 0.124
+Fixed (Balanced),fixed_balanced,fixed_weight,shift,0.9,0.10460094657645962,5,0.900 +/- 0.105
+Fixed (Strong Cost),fixed_strong_cost,fixed_weight,fixed,0.9714285714285713,0.063887656499994,5,0.971 +/- 0.064
+Fixed (Strong Cost),fixed_strong_cost,fixed_weight,shift,1.0,0.0,5,1.000 +/- 0.000
+Fixed (Strong Nutrition),fixed_strong_nutrition,fixed_weight,fixed,0.9142857142857143,0.12777531299998793,5,0.914 +/- 0.128
+Fixed (Strong Nutrition),fixed_strong_nutrition,fixed_weight,shift,1.0,0.0,5,1.000 +/- 0.000
+Fixed (Strong Waste),fixed_strong_waste,fixed_weight,fixed,0.6838095238095238,0.12264100589334145,5,0.684 +/- 0.123
+Fixed (Strong Waste),fixed_strong_waste,fixed_weight,shift,0.6722222222222223,0.04230985058813286,5,0.672 +/- 0.042
+Greedy,greedy_immediate,baseline,fixed,1.0,0.0,5,1.000 +/- 0.000
+Greedy,greedy_immediate,baseline,shift,1.0,0.0,5,1.000 +/- 0.000
+PC-DQN,pc_dqn,preference_conditioned,fixed,0.5809523809523809,0.31929627836648017,5,0.581 +/- 0.319
+PC-DQN,pc_dqn,preference_conditioned,shift,0.4666666666666666,0.3647889631750404,5,0.467 +/- 0.365
+Random,random_valid,baseline,fixed,0.49428571428571433,0.10092542317515392,5,0.494 +/- 0.101
+Random,random_valid,baseline,shift,0.41666666666666663,0.10076865081787252,5,0.417 +/- 0.101

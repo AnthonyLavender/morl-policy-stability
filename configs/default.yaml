@@ -1,0 +1,70 @@
+projectName: morl-policy-stability
+runName: mvp
+device: cpu
+outputRoot: outputs
+
+seeds: [101, 202, 303]
+
+catalogue:
+  nMeals: 99
+  seed: 42
+  categories: [quick, budget, highProtein, plantForward, comfort, fresh, batchCook]
+
+environment:
+  episodeDays: 7
+  mealsPerDay: 3
+  weeklyBudget: 105.0
+  weeklyNutritionTarget: 16.0
+  maxCostByType:
+    breakfast: 6.0
+    lunch: 10.0
+    dinner: 13.0
+  recoveryWindow: 3
+  recovery_threshold: 0.90
+  recovery_sensitivity_thresholds: [0.85, 0.90, 0.95]
+
+preferenceRegimes:
+  balanced: [0.34, 0.33, 0.33]
+  mild_cost: [0.50, 0.25, 0.25]
+  mild_nutrition: [0.25, 0.50, 0.25]
+  mild_waste: [0.25, 0.25, 0.50]
+  strong_cost: [0.80, 0.10, 0.10]
+  strong_nutrition: [0.10, 0.80, 0.10]
+  strong_waste: [0.10, 0.10, 0.80]
+
+training:
+  trainPreferenceConditioned: true
+  trainFixed: true
+  mixed_shift_training: false
+  mixedScheduleProbabilities:
+    fixed: 0.70
+    abrupt: 0.15
+    gradual: 0.15
+  shiftTrainingTargets: [strong_cost, strong_nutrition, strong_waste]
+  fixedRegimes: [balanced, mild_cost, mild_nutrition, mild_waste, strong_cost, strong_nutrition, strong_waste]
+  pcRegimes: [balanced, mild_cost, mild_nutrition, mild_waste, strong_cost, strong_nutrition, strong_waste]
+  episodes: 1500
+  gamma: 0.97
+  learningRate: 0.001
+  batchSize: 64
+  replayCapacity: 10000
+  minReplaySize: 256
+  targetUpdateEvery: 100
+  trainEvery: 1
+  epsilonStart: 1.0
+  epsilonEnd: 0.05
+  epsilonDecaySteps: 6000
+  checkpointEvery: 500
+  hiddenSize: 128
+  loss: huber
+  logTrainingSteps: true
+
+evaluation:
+  episodes: 20
+  fixedRegimes: [balanced, mild_cost, mild_nutrition, mild_waste, strong_cost, strong_nutrition, strong_waste]
+  abruptTargets: [strong_cost, strong_nutrition, strong_waste]
+  gradualTargets: [strong_cost, strong_nutrition, strong_waste]
+  abruptShiftStep: 11
+  gradualStartStep: 7
+  gradualEndStep: 14
+  includeBaselines: true

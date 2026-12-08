@@ -1,0 +1,20 @@
+runName: smoke
+seeds: [7]
+
+catalogue:
+  seed: 11
+
+training:
+  episodes: 50
+  batchSize: 32
+  replayCapacity: 2000
+  minReplaySize: 32
+  targetUpdateEvery: 50
+  epsilonEnd: 0.10
+  epsilonDecaySteps: 500
+  checkpointEvery: 50
+  fixedRegimes: [balanced, strong_cost, strong_nutrition, strong_waste]
+
+evaluation:
+  episodes: 3
+  fixedRegimes: [balanced, strong_cost, strong_nutrition, strong_waste]

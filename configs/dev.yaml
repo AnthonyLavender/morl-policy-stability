@@ -1,0 +1,15 @@
+runName: dev
+
+seeds: [101, 202]
+
+training:
+  episodes: 500
+  checkpointEvery: 250
+  fixedRegimes: [balanced, strong_cost, strong_nutrition, strong_waste]
+
+evaluation:
+  episodes: 10
+  fixedRegimes: [balanced, strong_cost, strong_nutrition, strong_waste]
+  abruptTargets: [strong_cost, strong_nutrition, strong_waste]
+  gradualTargets: [strong_cost, strong_nutrition, strong_waste]
+  includeBaselines: true

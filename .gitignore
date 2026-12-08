@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Generated experiment artifacts. Directory placeholders are kept so the output
+# layout remains obvious, but run data/checkpoints stay out of version control.
+outputs/logs/*
+outputs/results/*
+outputs/plots/*
+outputs/checkpoints/*
+outputs/tables/*
+outputs/matplotlib-cache/*
+outputs/latestRunId.txt
+!outputs/logs/.gitkeep
+!outputs/results/.gitkeep
+!outputs/plots/.gitkeep
+!outputs/checkpoints/.gitkeep
+!outputs/tables/.gitkeep
+
+!outputs/results/final_v2-20260706-174833/
+outputs/results/final_v2-20260706-174833/*
+!outputs/results/final_v2-20260706-174833/resolvedConfig.yaml
